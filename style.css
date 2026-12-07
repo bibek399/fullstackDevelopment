@@ -1,0 +1,102 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: #f4f8f4;
+  color: #14263a;
+}
+
+img, video { max-width: 100%; display: block; }
+h2 { margin-bottom: 10px; }
+section { margin-bottom: 30px; }
+ul { padding-left: 20px; }
+
+/* ----- Header + nav (FLEXBOX) ----- */
+header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 20px;
+  background: #14263a;
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover { color: #f2b32c; }
+
+/* ----- Main + sidebar (GRID) ----- */
+.page {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+aside {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  align-self: start;
+}
+
+/* ----- Course cards (GRID) ----- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.cards article {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.cards article:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+
+/* Grid item spanning two columns */
+.featured { grid-column: span 2; }
+
+figure { background: white; padding: 10px; border-radius: 8px; margin-bottom: 15px; }
+figcaption { font-size: 14px; color: #555; margin-top: 5px; }
+
+/* ----- Footer (FLEXBOX) ----- */
+footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px;
+  background: #14263a;
+  color: white;
+}
+
+/* ----- Tablet ----- */
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ----- Mobile ----- */
+@media (max-width: 600px) {
+  header { flex-direction: column; align-items: flex-start; }
+  nav { flex-direction: column; }
+  .cards { grid-template-columns: 1fr; }
+  .featured { grid-column: auto; }
+}
